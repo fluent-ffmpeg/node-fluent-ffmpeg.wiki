@@ -1,2 +1,2 @@
 ## Guides
-[[install_ffmpeg_debian]]
+[[Installing ffmpeg on Debian]]
