@@ -287,7 +287,7 @@ command
 
 Note that you should always set a handler for the `error` event.  If an error happens without an `error` handler, nodejs will terminate your program.
 
-See the [events documentation](README.md#setting-event-handlers) for more information.
+See the [events documentation](https://github.com/fluent-ffmpeg/node-fluent-ffmpeg#setting-event-handlers) for more information.
 
 ### Metadata and Calculate submodules
 
@@ -295,7 +295,7 @@ Both the Metadata and Calculate submodules have been removed, as they were prett
 
 The Calculate submodule has no replacement, as fluent-ffmpeg does not do size calculations anymore (we use ffmpeg filters instead).
 
-The Metadata submodule is replaced by the `ffprobe()` method which is much more reliable.  Have a look at [its documentation](README.md#reading-video-metadata) for more information.
+The Metadata submodule is replaced by the `ffprobe()` method which is much more reliable.  Have a look at [its documentation](https://github.com/fluent-ffmpeg/node-fluent-ffmpeg#reading-video-metadata) for more information.
 
 ```js
 var ffmpeg = require('fluent-ffmpeg');
