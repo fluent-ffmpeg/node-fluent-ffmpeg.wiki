@@ -103,7 +103,7 @@ var stream = ffmpeg('input.avi').stream();
 stream.pipe(outStream);
 ```
 
-#### Multiple outputs
+### Multiple outputs
 
 You can now set multiple outputs for a command with the `output()` method, and then call the `run()` method to start processing.  The `output()` method accepts both filenames and writable streams, but at most one writable stream may be used with a single command.
 
