@@ -109,7 +109,7 @@ You can now set multiple outputs for a command with the `output()` method, and t
 
 All output options methods apply to the last output added, but for compatibility reasons, you may call those methods _before_ specifying the first output, in which case they will apply to the first output.
 
-Nearly all options methods are output-related, except for input-related methods, and the `strict()` and `complexFilter()` methods which are global.
+Nearly all options methods are output-related, except for input-related methods, and the `complexFilter()` method which is global.
 
 ```js
 var outStream = fs.createWriteStream('videotrack.avi');
@@ -132,7 +132,7 @@ ffmpeg('input.avi')
   .run();
 ```
 
-The `save()`, `saveToFile()`, `stream()` and `writeToStream()` methods are actually shortcuts for calling `output()` and then `run()`.  You should not use them when specifying outputs manually (as they call `output()`, you won't be able to set options on the last output).
+The `save()`, `saveToFile()`, `stream()`, `writeToStream()`, `mergeToFile()` and `takeScreenshots()` methods are actually shortcuts for calling `output()` and then `run()`.  You should not use them when specifying outputs manually (as they call `output()`, you won't be able to set options on the last output).
 
 ### Filter syntax
 
@@ -309,4 +309,18 @@ ffmpeg.ffprobe('/path/to/file.avi', function(err, data) {
   console.dir(data.streams);
   console.dir(data.format);
 });
+```
+
+### "-strict experimental" mode
+
+The `withStrictExperimental()` method has been removed.  As it is only useful when using the `aac` audio codec, fluent-ffmpeg now automatically adds the correct ffmpeg option when it is used.
+
+```js
+// 1.x code
+command
+  .withAudioCodec('aac')
+  .withStrictExperimental();
+
+// 2.x code
+command.audioCodec('aac');
 ```
