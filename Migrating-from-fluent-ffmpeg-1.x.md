@@ -313,7 +313,7 @@ ffmpeg.ffprobe('/path/to/file.avi', function(err, data) {
 
 ### "-strict experimental" mode
 
-The `withStrictExperimental()` method has been removed.  As it is only useful when using the `aac` audio codec, fluent-ffmpeg now automatically adds the correct ffmpeg option when it is used.
+The `withStrictExperimental()` method has been removed.  As it is only useful when using experimental codecs, fluent-ffmpeg now automatically adds the correct ffmpeg option when they are used.
 
 ```js
 // 1.x code
