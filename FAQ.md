@@ -14,8 +14,11 @@ Please ensure that you added handlers for **both** the `end` and `error` handler
 
 ## How can I add filters/options when taking screenshots or using `mergeToFile`?
 
-Short answer: you can't.
-Screenshots and merge facilities are just helper "recipes" to help achieve common actions.
+Short answer: you can't. Do it manually with custom options/filters.
+
+Longer answer: screenshot and merge methods are just helper "recipes" to help achieve common actions; as such they have a limited scope and limited possible options.  Screenshots methods in particular are already quite complex to cope with the whole scope of options they provide.
+
+If you need something more specific, you're probably better off writing your own implementation.  Feel free to re-use the code in `lib/recipes.js` as a base for your implementation (and you may still create issues if you have questions with the code).
 
 ## Error messages
 
