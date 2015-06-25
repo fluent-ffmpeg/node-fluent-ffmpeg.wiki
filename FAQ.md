@@ -1,0 +1,34 @@
+# Frequently asked questions
+
+Please read those before filing an issue, your question may be answered there.
+
+## "How do I do *X* with fluent-ffmpeg ?"
+
+Please ensure first that you know how to achieve what you want on command line. If you don't, have a look at the [ffmpeg documentation][ffmpegdoc] and ask the [ffmpeg community][ffmpegcom] first, as you're far more likely to get an appropriate answer there.
+
+When you know how to achieve your goal on command line and don't know how to translate it to fluent-ffmpeg calls, please ensure that you've [read the documentation][doc] first.  If you find some command line switch that has no matching fluent-ffmpeg method, you can use the `inputOptions()` and `outputOptions()` method instead.
+
+## "My command is not executed"
+
+Please ensure that you added handlers for **both** the `end` and `error` handlers.  One of those should be called and give you more information about what happened.
+
+## "Error: ffmpeg exited with code 1"
+
+Fluent-ffmpeg tries to extract error messages from ffmpeg output, but sometimes it fails.  In that case, you can look at additional arguments passed to the `error` event handler: they hold the raw output from ffmpeg:
+
+```js
+ffmpeg(...)
+  .on('error', function(err, stdout, stderr) {
+    console.log('Error: ' + err.message);
+    console.log('ffmpeg output:\n' + stdout);
+    console.log('ffmpeg stderr:\n' + stderr);
+  });
+```
+
+Most of the time you can get a clearer explanation this way.  If you still don't get what's wrong, please include stdout and stderr contents in your bug report.
+
+
+[doc]: https://github.com/fluent-ffmpeg/node-fluent-ffmpeg#fluent-ffmpeg-api-for-nodejs-
+[ffmpegdoc]: http://ffmpeg.org/documentation.html
+[ffmpegcom]: http://ffmpeg.org/contact.html
+
