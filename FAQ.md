@@ -20,7 +20,7 @@ Longer answer: screenshot and merge methods are just helper "recipes" to help ac
 
 If you need something more specific, you're probably better off writing your own implementation.  Feel free to re-use the code in `lib/recipes.js` as a base for your implementation (and you may still create issues if you have questions with the code).
 
-## Error messages
+## Common error messages
 
 ### Error: ffmpeg exited with code 1
 
@@ -37,8 +37,13 @@ ffmpeg(...)
 
 Most of the time you can get a clearer explanation this way.  If you still don't get what's wrong, please include stdout and stderr contents in your bug report.
 
+### Muxer does not support non seekable output
+
+This occurs when trying to stream a format that does not support it, with `mp4` being the most common example.  The errors happens because the muxer code needs to "go back" to the beginning of the output to write some kind of header information after having finished muxing.
+
+In the case of the `mp4` format (or `mov` and `flv`, which are the same), you can add the `-movflags frag_keyframe+faststart` option using `command.outputOption('-movflags frag_keyframe+faststart')`.  For other formats, please refer to the [ffmpeg documentation][ffmpegdoc].
+
 
 [doc]: https://github.com/fluent-ffmpeg/node-fluent-ffmpeg#fluent-ffmpeg-api-for-nodejs-
 [ffmpegdoc]: http://ffmpeg.org/documentation.html
 [ffmpegcom]: http://ffmpeg.org/contact.html
-
