@@ -8,6 +8,8 @@ Please ensure first that you know how to achieve what you want on command line. 
 
 When you know how to achieve your goal on command line and don't know how to translate it to fluent-ffmpeg calls, please ensure that you've [read the documentation][doc] first.  If you find some command line switch that has no matching fluent-ffmpeg method, you can use the `inputOptions()` and `outputOptions()` method instead.
 
+If you can't find how to do what you want, feel free to create an issue.  Beware though this is not the most appropriate place to talk about ffmpeg usage (try their mailing list or irc channels instead).
+
 ## My command is not executed.
 
 Please ensure that you added handlers for **both** the `end` and `error` handlers.  One of those should be called and give you more information about what happened.
