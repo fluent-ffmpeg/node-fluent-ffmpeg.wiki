@@ -37,6 +37,12 @@ ffmpeg(...)
 
 Most of the time you can get a clearer explanation this way.  If you still don't get what's wrong, please include stdout and stderr contents in your bug report.
 
+### Output stream closed
+
+When piping the output to an express stream, you may see that error happen from time to time.  It happens when the browser closes the connection by itself, not waiting for the whole media to download, so that may well explain this error when it happens infrequently.
+
+However you may see it on *each* browser request.  This is because many browsers actually make *two* requests when trying to stream a media.  The first one will serve to determine the file format and codecs, and will stop after a few hundred bytes are downloaded, hence the error.  The browser will then proceed to the actual streaming with a second (most likely chunked) request.
+
 ### Muxer does not support non seekable output
 
 This occurs when trying to stream a format that does not support it, with `mp4` being the most common example.  The errors happens because the muxer code needs to "go back" to the beginning of the output to write some kind of header information after having finished muxing.
