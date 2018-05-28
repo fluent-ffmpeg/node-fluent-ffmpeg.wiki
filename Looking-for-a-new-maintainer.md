@@ -4,4 +4,10 @@ Being an actual user meant being able to answer issues and small questions in a 
 
 I'm not willing to abandon all work on this project, but `fluent-ffmpeg` would really need someone that is able to (at least) triage bugs and help people investigate issues, and ideally review or write PRs.  If you're interested, you can contact me by any means you find here.  No pressure either: even the smallest work you can do is helpful.
 
+Here is the "required skill set":
+
+1. being a user of fluent-ffmpeg,
+2. being willing to help,
+3. being respectful to others :)
+
 ~njoyard
