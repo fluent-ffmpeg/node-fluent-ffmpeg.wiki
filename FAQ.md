@@ -39,6 +39,10 @@ ffmpeg(...)
 
 Most of the time you can get a clearer explanation this way.  If you still don't get what's wrong, please include stdout and stderr contents in your bug report.
 
+### Unable to find a suitable output format for 'pipe:1' - pipe:1: Invalid argument
+
+When you get those messages in stderr, you're most likely outputting to a pipe (or stream in node) and forgot to set an output format. Ffmpeg can only automatically determine an output format (from the file extension) when outputting to a file. You need to add a `.format()` call to your command.
+
 ### Output stream closed
 
 When piping the output to an express stream, you may see that error happen from time to time.  It happens when the browser closes the connection by itself, not waiting for the whole media to download, so that may well explain this error when it happens infrequently.
