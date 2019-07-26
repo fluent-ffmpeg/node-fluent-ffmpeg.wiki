@@ -9,3 +9,5 @@ $ brew install ffmpeg
 You're done!
 
 Homebrew installs ffmpeg with many of the common codecs including H.264.
+
+BEWARE: On OSX this blew away Python2 version in /usr/local and installed Python3.  
