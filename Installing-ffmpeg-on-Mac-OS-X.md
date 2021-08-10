@@ -3,7 +3,7 @@ The simplest way to install ffmpeg on Mac OS X is with [Homebrew](http://mxcl.gi
 
 Once you have Homebrew installed install ffmpeg from the Terminal with the following:
 ```
-$ brew install ffmpeg
+brew install ffmpeg
 ```
 
 You're done!
